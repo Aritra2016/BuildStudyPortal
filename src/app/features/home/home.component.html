@@ -1,0 +1,373 @@
+<!-- 1. PW-Style Full-Width Promotional Banner Carousel -->
+@if (currentBanner(); as banner) {
+  <section class="banner-strip" [class]="'theme-' + banner.themeVariant">
+    <div class="container banner-inner">
+      <!-- Left decorative faculty/math cards -->
+      <div class="banner-art-left" aria-hidden="true">
+        <div class="formula-card card-a">
+          <span>∫ f(x) dx</span>
+          <small>Calculus</small>
+        </div>
+        <div class="formula-card card-b">
+          <span>a² + b² = c²</span>
+          <small>Geometry</small>
+        </div>
+        <div class="formula-card card-c">
+          <span>x = (-b ± √D) / 2a</span>
+          <small>Algebra</small>
+        </div>
+      </div>
+
+      <!-- Center headline matching PW screenshot -->
+      <div class="banner-center">
+        <span class="banner-badge">{{ banner.badgeText }}</span>
+        <h1>{{ banner.headline }}</h1>
+        <div class="banner-pill">{{ banner.highlightPill }}</div>
+        <p class="banner-sub">{{ banner.subtitle }}</p>
+        <div class="banner-cta-row">
+          @if (banner.priceLabel) {
+            <span class="banner-price">{{ banner.priceLabel }}</span>
+          }
+          <a [routerLink]="banner.ctaLink" class="btn btn-coral btn-lg">
+            {{ banner.ctaLabel }}
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right decorative 3D study workbook stack SVG -->
+      <div class="banner-art-right" aria-hidden="true">
+        <svg viewBox="0 0 260 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="130" cy="166" rx="108" ry="18" fill="url(#pedestal)"/>
+          <rect x="42" y="42" width="66" height="114" rx="8" fill="#1B2124"/>
+          <rect x="49" y="54" width="52" height="16" rx="4" fill="#F5B400"/>
+          <rect x="49" y="78" width="40" height="6" rx="3" fill="#FFFFFF" opacity="0.6"/>
+          <rect x="49" y="90" width="48" height="6" rx="3" fill="#FFFFFF" opacity="0.4"/>
+          <rect x="49" y="114" width="52" height="28" rx="6" fill="#5A4BDA"/>
+          <text x="75" y="133" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">V–XII</text>
+
+          <rect x="116" y="28" width="76" height="128" rx="8" fill="#5A4BDA"/>
+          <rect x="125" y="42" width="58" height="18" rx="4" fill="#FFFFFF" opacity="0.92"/>
+          <text x="154" y="55" text-anchor="middle" fill="#5A4BDA" font-size="9" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">NOTES</text>
+          <path d="M128 106 Q142 74 156 102 T180 86" stroke="#F5B400" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+          <line x1="126" y1="124" x2="182" y2="124" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+          <line x1="126" y1="136" x2="168" y2="136" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.35"/>
+
+          <rect x="198" y="64" width="46" height="92" rx="7" fill="#FFFFFF" stroke="#CFC9FA" stroke-width="2"/>
+          <circle cx="221" cy="96" r="14" fill="#EDE9FE"/>
+          <text x="221" y="101" text-anchor="middle" fill="#5A4BDA" font-size="14" font-weight="800">π</text>
+          <rect x="208" y="120" width="26" height="6" rx="3" fill="#5A4BDA" opacity="0.7"/>
+          <rect x="208" y="132" width="18" height="5" rx="2.5" fill="#94A3B8"/>
+
+          <defs>
+            <linearGradient id="pedestal" x1="22" y1="166" x2="238" y2="166" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#6D28D9" stop-opacity="0.38"/>
+              <stop offset="0.5" stop-color="#5A4BDA" stop-opacity="0.55"/>
+              <stop offset="1" stop-color="#4338CA" stop-opacity="0.32"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+    </div>
+
+    @if (banners().length > 1) {
+      <button type="button" class="carousel-arrow left" (click)="prevSlide()" aria-label="Previous slide">‹</button>
+      <button type="button" class="carousel-arrow right" (click)="nextSlide()" aria-label="Next slide">›</button>
+    }
+  </section>
+
+  @if (banners().length > 1) {
+    <div class="carousel-dots">
+      @for (b of banners(); track b.id; let i = $index) {
+        <button
+          type="button"
+          [class.active]="i === activeSlide()"
+          (click)="setSlide(i)"
+          [attr.aria-label]="'Go to slide ' + (i + 1)"
+        ></button>
+      }
+    </div>
+  }
+}
+
+<!-- 2. PW-Style Lavender Split Hero Section -->
+<section class="hero-section">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <h2>
+        India's <span class="accent">Trusted &amp; Affordable</span><br />
+        Math Learning Platform
+      </h2>
+      <p>
+        Unlock full marks from <strong>Class V to Class XII</strong> with crystal-clear study notes,
+        KaTeX formula sheets, timed MCQ practice tests, and curated sample video lectures.
+      </p>
+
+      <div class="hero-actions">
+        <a routerLink="/classes" class="btn btn-primary btn-lg">Get Started</a>
+        <a routerLink="/videos" class="btn btn-outline-purple btn-lg">Watch Sample Videos</a>
+      </div>
+
+      <!-- Quick Search Bar -->
+      <form class="hero-search" (ngSubmit)="runSearch()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2.2">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input
+          type="text"
+          [(ngModel)]="searchQuery"
+          name="q"
+          placeholder="Search chapters, notes, formulas (e.g. Quadratic, Integrals, Fractions)..."
+        />
+        @if (searchQuery) {
+          <button type="button" class="clear-btn" (click)="clearSearch()">×</button>
+        }
+        <button type="submit" class="btn btn-primary btn-sm">Search</button>
+      </form>
+    </div>
+
+    <!-- Right Editorial Orbital Visual matching PW speech bubbles -->
+    <div class="hero-visual">
+      <div class="orbit orbit-a">
+        <span class="dot dot-red"></span>
+        <span class="dot dot-blue"></span>
+        <div class="avatar-card teacher-card">
+          <div class="avatar-circle teacher-bg">
+            <svg viewBox="0 0 100 100" fill="none">
+              <circle cx="50" cy="36" r="18" fill="#FDE1C8"/>
+              <path d="M32 33 C32 16 68 16 68 33 C66 25 36 24 32 33Z" fill="#1F2937"/>
+              <rect x="40" y="32" width="7" height="5" rx="2" stroke="#1F2937" stroke-width="1.8" fill="#FFFFFF" fill-opacity="0.4"/>
+              <rect x="53" y="32" width="7" height="5" rx="2" stroke="#1F2937" stroke-width="1.8" fill="#FFFFFF" fill-opacity="0.4"/>
+              <line x1="47" y1="34.5" x2="53" y2="34.5" stroke="#1F2937" stroke-width="1.6"/>
+              <path d="M44 43 Q50 48 56 43" stroke="#7C2D12" stroke-width="2" stroke-linecap="round" fill="none"/>
+              <path d="M22 92 C24 66 76 66 78 92Z" fill="#1B2124"/>
+              <circle cx="62" cy="79" r="5" fill="#5A4BDA"/>
+              <text x="62" y="82" text-anchor="middle" fill="#FFFFFF" font-size="6" font-weight="800">MS</text>
+            </svg>
+          </div>
+          <span class="role-pill">Math Faculty</span>
+        </div>
+        <div class="bubble bubble-dark">
+          MathSutra is where students build concepts with love &amp; ace every exam.
+        </div>
+      </div>
+
+      <div class="orbit orbit-b">
+        <span class="dot dot-orange"></span>
+        <span class="dot dot-purple"></span>
+        <div class="bubble bubble-light">
+          Sir, how do I score 100 in Boards?
+        </div>
+        <div class="avatar-card student-card">
+          <div class="avatar-circle student-bg">
+            <svg viewBox="0 0 100 100" fill="none">
+              <circle cx="50" cy="38" r="17" fill="#FCD7B8"/>
+              <path d="M30 42 C28 18 72 18 70 42 C68 58 64 60 62 56 L62 34 C56 26 42 26 38 35 L38 56 C35 60 32 58 30 42Z" fill="#1E293B"/>
+              <circle cx="44" cy="38" r="2" fill="#1E293B"/>
+              <circle cx="56" cy="38" r="2" fill="#1E293B"/>
+              <path d="M45 45 Q50 50 55 45" stroke="#9A3412" stroke-width="2" stroke-linecap="round" fill="none"/>
+              <path d="M24 92 C26 68 74 68 76 92Z" fill="#5A4BDA"/>
+              <rect x="40" y="74" width="20" height="14" rx="3" fill="#FFFFFF" opacity="0.22"/>
+            </svg>
+          </div>
+          <span class="role-pill student-pill">Class XII Student</span>
+        </div>
+      </div>
+
+      <div class="floating-sym sym-1">∑</div>
+      <div class="floating-sym sym-2">π</div>
+      <div class="floating-sym sym-3">√x</div>
+    </div>
+  </div>
+</section>
+
+<!-- Live Search Results Drawer -->
+@if (searchResults(); as res) {
+  <section class="container search-results-box card">
+    <div class="sr-head">
+      <h3>Search results for "{{ res.query }}"</h3>
+      <button type="button" class="btn btn-ghost btn-sm" (click)="clearSearch()">Clear</button>
+    </div>
+    @if (!res.chapters.length && !res.notes.length && !res.videos.length) {
+      <p class="sr-empty">No matching chapters, notes, or videos found. Try "Quadratic", "Trigonometry", or "Fractions".</p>
+    } @else {
+      <div class="sr-grid">
+        @for (ch of res.chapters; track ch.id) {
+          <a [routerLink]="['/classes', ch.classCode]" class="sr-item">
+            <span class="badge badge-purple">{{ ch.classLabel }} • Chapter</span>
+            <strong>{{ ch.title }}</strong>
+            <small>{{ ch.summary }}</small>
+          </a>
+        }
+        @for (n of res.notes; track n.id) {
+          <a [routerLink]="['/notes', n.slug]" class="sr-item">
+            <span class="badge badge-green">{{ n.classLabel }} • Note</span>
+            <strong>{{ n.title }}</strong>
+            <small>{{ n.readTimeMinutes }} min read</small>
+          </a>
+        }
+        @for (v of res.videos; track v.id) {
+          <button type="button" class="sr-item sr-btn" (click)="playingVideo.set(v)">
+            <span class="badge badge-amber">{{ v.classLabel }} • Video</span>
+            <strong>{{ v.title }}</strong>
+            <small>{{ v.instructorName }} • {{ v.durationMinutes }} min</small>
+          </button>
+        }
+      </div>
+    }
+  </section>
+}
+
+<!-- 3. Trust Stats Strip -->
+<section class="container stats-strip">
+  <div class="stat-item">
+    <strong>Class V – XII</strong>
+    <span>Complete Curriculum</span>
+  </div>
+  <div class="stat-item">
+    <strong>KaTeX Notes</strong>
+    <span>Crisp Formula Sheets</span>
+  </div>
+  <div class="stat-item">
+    <strong>CBT MCQs</strong>
+    <span>Step-by-Step Solutions</span>
+  </div>
+  <div class="stat-item">
+    <strong>Sample Videos</strong>
+    <span>Free Concept Lectures</span>
+  </div>
+</section>
+
+<!-- 4. Class V–XII Category Cards -->
+<section class="container section-block">
+  <div class="section-header">
+    <div>
+      <h2>Choose Your Class (V to XII)</h2>
+      <p>Structured chapter-wise study notes, timed MCQ quizzes, and free sample video lessons.</p>
+    </div>
+
+    <div class="filter-pills">
+      <button type="button" [class.active]="selectedGroup() === 'ALL'" (click)="selectedGroup.set('ALL')">All Classes</button>
+      <button type="button" [class.active]="selectedGroup() === 'Foundation'" (click)="selectedGroup.set('Foundation')">V – VIII</button>
+      <button type="button" [class.active]="selectedGroup() === 'Board'" (click)="selectedGroup.set('Board')">IX – X</button>
+      <button type="button" [class.active]="selectedGroup() === 'Senior'" (click)="selectedGroup.set('Senior')">XI – XII</button>
+    </div>
+  </div>
+
+  @if (loading()) {
+    <div class="class-grid">
+      @for (s of [1,2,3,4,5,6,7,8]; track s) {
+        <div class="skeleton" style="height: 168px;"></div>
+      }
+    </div>
+  } @else if (filteredClasses().length === 0) {
+    <div class="empty-state">
+      <h3>Start the Spring Boot API &amp; MySQL Database</h3>
+      <p>Run <code>database/setup.sql</code> and start the backend on port 8080 to load Class V–XII curriculum data.</p>
+    </div>
+  } @else {
+    <div class="class-grid">
+      @for (cls of filteredClasses(); track cls.code) {
+        <a [routerLink]="['/classes', cls.code]" class="class-card card card-hover">
+          <div class="cc-top">
+            <span class="cc-badge" [style.background]="cls.accentColor">{{ cls.romanLabel }}</span>
+            <span class="cc-group">{{ cls.gradeGroup }}</span>
+          </div>
+          <h3>{{ cls.label }} Mathematics</h3>
+          <p>{{ cls.tagline }}</p>
+          <div class="cc-meta">
+            <span>{{ cls.chapterCount }} Chapters</span>
+            <span>{{ cls.noteCount }} Notes</span>
+            <span>{{ cls.mcqCount }} MCQs</span>
+          </div>
+          <div class="cc-link">
+            Explore Class <span>→</span>
+          </div>
+        </a>
+      }
+    </div>
+  }
+</section>
+
+<!-- 5. Featured Study Notes -->
+@if (featuredNotes().length > 0) {
+  <section class="soft-band">
+    <div class="container section-block">
+      <div class="section-header">
+        <div>
+          <h2>Popular Free Study Notes</h2>
+          <p>Clean markdown + LaTeX formula sheets designed for fast exam revision.</p>
+        </div>
+        <a routerLink="/notes" class="btn btn-outline-purple btn-sm">View All Notes →</a>
+      </div>
+
+      <div class="notes-grid">
+        @for (note of featuredNotes(); track note.id) {
+          <a [routerLink]="['/notes', note.slug]" class="note-card card card-hover">
+            <div class="nc-head">
+              <span class="badge badge-purple">{{ note.classLabel }}</span>
+              <span class="read-time">{{ note.readTimeMinutes }} min read</span>
+            </div>
+            <h3>{{ note.title }}</h3>
+            <p>{{ note.summary }}</p>
+            <div class="nc-foot">
+              <span class="chapter-tag">{{ note.chapterTitle }}</span>
+              <strong>Read Note →</strong>
+            </div>
+          </a>
+        }
+      </div>
+    </div>
+  </section>
+}
+
+<!-- 6. Sample Video Lectures -->
+@if (sampleVideos().length > 0) {
+  <section class="container section-block">
+    <div class="section-header">
+      <div>
+        <h2>Free Sample Video Lectures</h2>
+        <p>Experience clear, concept-first mathematics teaching before enrolling.</p>
+      </div>
+      <a routerLink="/videos" class="btn btn-outline-purple btn-sm">All Videos →</a>
+    </div>
+
+    <div class="videos-grid">
+      @for (video of sampleVideos(); track video.id) {
+        <article class="video-card card card-hover" (click)="playingVideo.set(video)">
+          <div class="vid-thumb">
+            <span class="vid-class">{{ video.classLabel }}</span>
+            <span class="vid-dur">{{ video.durationMinutes }} min</span>
+            <div class="play-ring">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="6 4 20 12 6 20 6 4"/>
+              </svg>
+            </div>
+          </div>
+          <div class="vid-body">
+            <h3>{{ video.title }}</h3>
+            <p>{{ video.description }}</p>
+            <span class="vid-faculty">By {{ video.instructorName }}</span>
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+}
+
+<!-- 7. Coaching Value Strip -->
+<section class="container cta-band">
+  <div>
+    <span class="badge badge-purple">Track Your Growth</span>
+    <h2>Save bookmarks &amp; monitor your MCQ accuracy across every chapter</h2>
+    <p>Create a free student account to record timed quiz scores and build your personal formula revision list.</p>
+  </div>
+  <div class="cta-band-btns">
+    <a routerLink="/register" class="btn btn-primary btn-lg">Create Free Account</a>
+    <a routerLink="/classes/class-10" class="btn btn-ghost btn-lg">Try Class X Quiz</a>
+  </div>
+</section>
+
+<app-video-modal [video]="playingVideo()" (close)="playingVideo.set(null)" />
