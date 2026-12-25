@@ -24,7 +24,7 @@ export class ClassDetailComponent implements OnInit {
   constructor(
     private readonly route: ActivatedRoute,
     private readonly catalog: CatalogService
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     this.route.paramMap.subscribe(params => {
