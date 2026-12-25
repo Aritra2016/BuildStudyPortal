@@ -4,7 +4,7 @@
     <h1>Join MathSutra</h1>
     <p class="sub">Start tracking your Class V – XII chapter progress, bookmarks &amp; MCQ scores.</p>
 
-    <form (ngSubmit)="submit()">
+    <form #registerForm="ngForm" (submit)="submit($event, registerForm)" novalidate>
       <div class="form-field">
         <label for="reg-name">Full Name</label>
         <input id="reg-name" autocomplete="name" [(ngModel)]="fullName" name="fullName" required placeholder="e.g. Aarav Sen" />

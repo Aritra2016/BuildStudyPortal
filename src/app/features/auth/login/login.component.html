@@ -4,7 +4,7 @@
     <h1>Sign in to MathSutra</h1>
     <p class="sub">Access your saved notes, MCQ quiz history, and accuracy dashboard.</p>
 
-    <form (ngSubmit)="submit()">
+    <form #loginForm="ngForm" (submit)="submit($event, loginForm)" novalidate>
       <div class="form-field">
         <label for="login-email">Email Address</label>
         <input id="login-email" type="email" autocomplete="email" [(ngModel)]="email" name="email" required placeholder="student@example.com" />

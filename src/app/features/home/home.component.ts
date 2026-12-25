@@ -47,7 +47,7 @@ export class HomeComponent implements OnInit, OnDestroy {
     return list[this.activeSlide() % list.length];
   });
 
-  constructor(private readonly catalog: CatalogService) {}
+  constructor(private readonly catalog: CatalogService) { }
 
   ngOnInit(): void {
     this.catalog.getBanners().subscribe({
@@ -98,7 +98,8 @@ export class HomeComponent implements OnInit, OnDestroy {
     this.setSlide((this.activeSlide() + 1) % n);
   }
 
-  runSearch(): void {
+  runSearch(event: SubmitEvent): void {
+    event.preventDefault();
     const q = this.searchQuery.trim();
     if (q.length < 2) {
       this.searchResults.set(null);

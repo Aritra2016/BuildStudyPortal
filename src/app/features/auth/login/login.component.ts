@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, NgForm } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../../core/services/auth.service';
 import { ToastService } from '../../../core/services/toast.service';
@@ -24,8 +24,14 @@ export class LoginComponent {
     private readonly toast: ToastService
   ) {}
 
-  submit(): void {
+  submit(event: SubmitEvent, form: NgForm): void {
+    event.preventDefault();
     this.errorMsg.set('');
+    if (form.invalid) {
+      form.control.markAllAsTouched();
+      this.errorMsg.set('Please enter a valid email and password.');
+      return;
+    }
     this.loading.set(true);
     this.auth.login({ email: this.email, password: this.password }).subscribe({
       next: res => {

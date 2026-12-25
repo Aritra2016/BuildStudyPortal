@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, NgForm } from '@angular/forms';
 import { ProgressService } from '../../../core/services/progress.service';
 import { ToastService } from '../../../core/services/toast.service';
 
@@ -23,10 +23,12 @@ export class SupportWidgetComponent {
   constructor(
     private readonly progressService: ProgressService,
     private readonly toast: ToastService
-  ) {}
+  ) { }
 
-  submit(): void {
-    if (!this.studentName.trim() || !this.phone.trim()) {
+  submit(event: SubmitEvent, form: NgForm): void {
+    event.preventDefault();
+    if (form.invalid || !this.studentName.trim() || !this.phone.trim()) {
+      form.control.markAllAsTouched();
       this.toast.error('Please enter your name and phone number.');
       return;
     }

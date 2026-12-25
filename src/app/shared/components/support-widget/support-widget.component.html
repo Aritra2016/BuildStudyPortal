@@ -8,7 +8,7 @@
         </div>
         <button type="button" class="close-x" (click)="open.set(false)" aria-label="Close">×</button>
       </div>
-      <form (ngSubmit)="submit()">
+      <form #supportForm="ngForm" (submit)="submit($event, supportForm)" novalidate>
         <div class="form-field">
           <label for="sup-name">Student Name</label>
           <input id="sup-name" [(ngModel)]="studentName" name="studentName" required placeholder="e.g. Riya Sharma" />

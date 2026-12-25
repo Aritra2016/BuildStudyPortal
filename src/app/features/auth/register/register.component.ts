@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, NgForm } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../../core/services/auth.service';
 import { ToastService } from '../../../core/services/toast.service';
@@ -27,8 +27,14 @@ export class RegisterComponent {
     private readonly toast: ToastService
   ) {}
 
-  submit(): void {
+  submit(event: SubmitEvent, form: NgForm): void {
+    event.preventDefault();
     this.errorMsg.set('');
+    if (form.invalid) {
+      form.control.markAllAsTouched();
+      this.errorMsg.set('Please fill in all required fields with valid values.');
+      return;
+    }
     this.loading.set(true);
     this.auth.register({
       fullName: this.fullName,
@@ -36,12 +42,10 @@ export class RegisterComponent {
       password: this.password,
       targetClassCode: this.targetClassCode,
       phone: this.phone
-    }).subscribe({
-      next: () => {
+    }).subscribe({ next: () => {
         this.loading.set(false);
         this.toast.success('Account created! Welcome to MathSutra.');
-        this.router.navigate(['/dashboard']);
-      },
+        this.router.navigate(['/dashboard']);},
       error: err => {
         this.loading.set(false);
         const fieldErrors = err?.error?.data;

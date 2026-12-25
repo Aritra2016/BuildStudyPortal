@@ -1,6 +1,6 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, NgForm } from '@angular/forms';
 import { AdminService } from '../../../core/services/admin.service';
 import { CatalogService } from '../../../core/services/catalog.service';
 import { ToastService } from '../../../core/services/toast.service';
@@ -59,7 +59,13 @@ export class AdminDashboardComponent implements OnInit {
     this.admin.getInquiries().subscribe({ next: i => this.inquiries.set(i) });
   }
 
-  addChapter(): void {
+  addChapter(event: SubmitEvent, form: NgForm): void {
+    event.preventDefault();
+    if (form.invalid) {
+      form.control.markAllAsTouched();
+      this.toast.error('Please fill all required chapter fields.');
+      return;
+    }
     this.admin.createChapter(this.chapterForm).subscribe({
       next: () => {
         this.toast.success('Chapter created.');
@@ -75,7 +81,13 @@ export class AdminDashboardComponent implements OnInit {
     this.admin.deleteChapter(id).subscribe({ next: () => { this.toast.success('Chapter deleted.'); this.refresh(); } });
   }
 
-  addNote(): void {
+  addNote(event: SubmitEvent, form: NgForm): void {
+    event.preventDefault();
+    if (form.invalid) {
+      form.control.markAllAsTouched();
+      this.toast.error('Please fill all required note fields.');
+      return;
+    }
     this.admin.createNote(this.noteForm).subscribe({
       next: () => {
         this.toast.success('Study note published.');
@@ -93,7 +105,13 @@ export class AdminDashboardComponent implements OnInit {
     this.admin.deleteNote(id).subscribe({ next: () => { this.toast.success('Note deleted.'); this.refresh(); } });
   }
 
-  addMcq(): void {
+  addMcq(event: SubmitEvent, form: NgForm): void {
+    event.preventDefault();
+    if (form.invalid) {
+      form.control.markAllAsTouched();
+      this.toast.error('Please fill all required MCQ fields.');
+      return;
+    }
     this.admin.createMcq(this.mcqForm).subscribe({
       next: () => {
         this.toast.success('MCQ added.');
@@ -109,7 +127,13 @@ export class AdminDashboardComponent implements OnInit {
     });
   }
 
-  addVideo(): void {
+  addVideo(event: SubmitEvent, form: NgForm): void {
+    event.preventDefault();
+    if (form.invalid) {
+      form.control.markAllAsTouched();
+      this.toast.error('Please fill all required video fields.');
+      return;
+    }
     this.admin.createVideo(this.videoForm).subscribe({
       next: () => {
         this.toast.success('Sample video added.');

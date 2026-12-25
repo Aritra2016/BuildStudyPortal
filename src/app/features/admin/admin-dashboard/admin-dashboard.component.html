@@ -28,7 +28,7 @@
 
   @if (tab() === 'chapter') {
     <div class="admin-split">
-      <form class="card form-panel" (ngSubmit)="addChapter()">
+      <form #chapterNgForm="ngForm" class="card form-panel" (submit)="addChapter($event, chapterNgForm)" novalidate>
         <h3>Add Chapter</h3>
         <div class="form-field">
           <label>Class</label>
@@ -62,7 +62,7 @@
 
   @if (tab() === 'note') {
     <div class="admin-split">
-      <form class="card form-panel" (ngSubmit)="addNote()">
+      <form #noteNgForm="ngForm" class="card form-panel" (submit)="addNote($event, noteNgForm)" novalidate>
         <h3>Publish Study Note (Markdown + LaTeX)</h3>
         <div class="form-field">
           <label>Chapter</label>
@@ -92,7 +92,7 @@
   }
 
   @if (tab() === 'mcq') {
-    <form class="card form-panel" style="max-width: 740px;" (ngSubmit)="addMcq()">
+    <form #mcqNgForm="ngForm" class="card form-panel" style="max-width: 740px;" (submit)="addMcq($event, mcqNgForm)" novalidate>
       <h3>Add MCQ Question</h3>
       <div class="form-field">
         <label>Chapter</label>
@@ -130,7 +130,7 @@
 
   @if (tab() === 'video') {
     <div class="admin-split">
-      <form class="card form-panel" (ngSubmit)="addVideo()">
+      <form #videoNgForm="ngForm" class="card form-panel" (submit)="addVideo($event, videoNgForm)" novalidate>
         <h3>Add Sample Video Lecture</h3>
         <div class="form-field">
           <label>Chapter</label>
