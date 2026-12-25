@@ -1,0 +1,66 @@
+<section class="dash-hero">
+  <div class="container hero-inner">
+    <div>
+      <span class="badge badge-purple">Student Dashboard</span>
+      <h1>Hello, {{ auth.currentUser()?.fullName }}</h1>
+      <p>Target Class: <strong>{{ (auth.currentUser()?.targetClassCode || 'class-10').toUpperCase() }}</strong></p>
+    </div>
+    <a [routerLink]="['/classes', auth.currentUser()?.targetClassCode || 'class-10']" class="btn btn-primary">
+      Open My Class →
+    </a>
+  </div>
+</section>
+
+<div class="container" style="padding: 32px 20px;">
+  @if (loading()) {
+    <div class="skeleton" style="height: 240px;"></div>
+  } @else {
+    @if (data(); as d) {
+      <div class="kpi-row">
+        <div class="kpi card"><span>Quizzes Attempted</span><strong>{{ d.totalAttempts }}</strong></div>
+        <div class="kpi card"><span>Average Accuracy</span><strong style="color: var(--pw-purple)">{{ d.averageAccuracy }}%</strong></div>
+        <div class="kpi card"><span>Saved Bookmarks</span><strong>{{ d.bookmarkCount }}</strong></div>
+      </div>
+
+      <div class="dash-grid">
+        <section class="card panel">
+          <h2>Recent Quiz Attempts</h2>
+          @if (!d.recentAttempts.length) {
+            <p class="muted">You haven't attempted any MCQ test yet. <a routerLink="/classes/class-10">Take your first test →</a></p>
+          } @else {
+            <div class="attempt-list">
+              @for (a of d.recentAttempts; track a.id) {
+                <div class="attempt-row">
+                  <div>
+                    <strong>{{ a.chapterTitle }}</strong>
+                    <small>{{ a.classCode.toUpperCase() }} • {{ a.correctCount }}/{{ a.totalQuestions }} correct</small>
+                  </div>
+                  <span class="badge" [class]="a.scorePercent >= 70 ? 'badge-green' : 'badge-amber'">{{ a.scorePercent }}%</span>
+                </div>
+              }
+            </div>
+          }
+        </section>
+
+        <section class="card panel">
+          <h2>Bookmarked Notes &amp; Videos</h2>
+          @if (!d.bookmarks.length) {
+            <p class="muted">Bookmark any study note while reading to keep it handy for revision.</p>
+          } @else {
+            <div class="attempt-list">
+              @for (b of d.bookmarks; track b.id) {
+                <a [routerLink]="b.itemLink" class="attempt-row link-row">
+                  <div>
+                    <strong>{{ b.itemTitle }}</strong>
+                    <small>{{ b.itemSubtitle }}</small>
+                  </div>
+                  <span class="badge badge-purple">{{ b.itemType }}</span>
+                </a>
+              }
+            </div>
+          }
+        </section>
+      </div>
+    }
+  }
+</div>

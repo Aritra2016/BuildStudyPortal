@@ -1,0 +1,37 @@
+<section class="page-hero">
+  <div class="container">
+    <span class="badge badge-purple">Class V to Class XII</span>
+    <h1>All Mathematics Classes</h1>
+    <p>Pick your class to access chapter-wise study notes, formula sheets, MCQ tests, and sample videos.</p>
+  </div>
+</section>
+
+<section class="container" style="padding: 36px 20px;">
+  @if (loading()) {
+    <div class="grid-4">
+      @for (i of [1,2,3,4,5,6,7,8]; track i) {
+        <div class="skeleton" style="height: 190px;"></div>
+      }
+    </div>
+  } @else {
+    <div class="grid-4">
+      @for (cls of classes(); track cls.code) {
+        <a [routerLink]="['/classes', cls.code]" class="cls-card card card-hover">
+          <div class="top-row">
+            <span class="roman" [style.background]="cls.accentColor">{{ cls.romanLabel }}</span>
+            <span class="grp">{{ cls.gradeGroup }}</span>
+          </div>
+          <h3>{{ cls.label }} Math</h3>
+          <p>{{ cls.tagline }}</p>
+          <div class="counts">
+            <span><strong>{{ cls.chapterCount }}</strong> Chapters</span>
+            <span><strong>{{ cls.noteCount }}</strong> Notes</span>
+            <span><strong>{{ cls.mcqCount }}</strong> MCQs</span>
+            <span><strong>{{ cls.videoCount }}</strong> Videos</span>
+          </div>
+          <div class="go">Open Class →</div>
+        </a>
+      }
+    </div>
+  }
+</section>

@@ -9,19 +9,7 @@ import { SupportWidgetComponent } from './shared/components/support-widget/suppo
   selector: 'app-root',
   standalone: true,
   imports: [RouterOutlet, NavbarComponent, FooterComponent, ToastComponent, SupportWidgetComponent],
-  template: `
-    <app-navbar />
-    <app-toast />
-    <main class="page-main">
-      <router-outlet />
-    </main>
-    <app-footer />
-    <app-support-widget />
-  `,
-  styles: [`
-    .page-main {
-      min-height: calc(100vh - 280px);
-    }
-  `]
+  templateUrl: './app.component.html',
+  styleUrl: './app.component.css'
 })
 export class AppComponent {}

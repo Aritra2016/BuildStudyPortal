@@ -1,0 +1,98 @@
+@if (classInfo(); as cls) {
+  <section class="cls-hero">
+    <div class="container">
+      <div class="crumb"><a routerLink="/">Home</a> / <a routerLink="/classes">Classes</a> / <span>{{ cls.label }}</span></div>
+      <div class="hero-row">
+        <div>
+          <span class="badge badge-purple">{{ cls.gradeGroup }}</span>
+          <h1>{{ cls.label }} Mathematics</h1>
+          <p>{{ cls.tagline }}</p>
+        </div>
+        <div class="hero-kpis">
+          <div><strong>{{ cls.chapterCount }}</strong><span>Chapters</span></div>
+          <div><strong>{{ cls.noteCount }}</strong><span>Notes</span></div>
+          <div><strong>{{ cls.mcqCount }}</strong><span>MCQs</span></div>
+          <div><strong>{{ cls.videoCount }}</strong><span>Videos</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+}
+
+<section class="container" style="padding: 32px 20px;">
+  <div class="tabs">
+    <button type="button" [class.active]="tab() === 'chapters'" (click)="tab.set('chapters')">Chapters ({{ chapters().length }})</button>
+    <button type="button" [class.active]="tab() === 'notes'" (click)="tab.set('notes')">Study Notes ({{ notes().length }})</button>
+    <button type="button" [class.active]="tab() === 'videos'" (click)="tab.set('videos')">Sample Videos ({{ videos().length }})</button>
+  </div>
+
+  @if (loading()) {
+    <div class="skeleton" style="height: 220px;"></div>
+  } @else if (tab() === 'chapters') {
+    <div class="chapter-list">
+      @for (ch of chapters(); track ch.id) {
+        <article class="chapter-card card">
+          <div class="ch-num">CH {{ ch.chapterNumber < 10 ? '0' + ch.chapterNumber : ch.chapterNumber }}</div>
+          <div class="ch-body">
+            <div class="ch-top">
+              <span class="badge badge-purple">{{ ch.boardTag }}</span>
+              @if (ch.featured) {
+                <span class="badge badge-amber">High Weightage</span>
+              }
+            </div>
+            <h3>{{ ch.title }}</h3>
+            <p>{{ ch.summary }}</p>
+            <div class="ch-actions">
+              @if (firstNoteForChapter(ch.id); as note) {
+                <a [routerLink]="['/notes', note.slug]" class="btn btn-primary btn-sm">Read Study Notes</a>
+              }
+              @if (ch.mcqCount > 0) {
+                <a [routerLink]="['/quiz', ch.id]" class="btn btn-outline-purple btn-sm">Practice {{ ch.mcqCount }} MCQs</a>
+              }
+              @if (firstVideoForChapter(ch.id); as vid) {
+                <button type="button" class="btn btn-ghost btn-sm" (click)="playingVideo.set(vid)">▶ Watch Sample Video</button>
+              }
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  } @else if (tab() === 'notes') {
+    @if (!notes().length) {
+      <div class="empty-state"><h3>No notes published yet</h3><p>Add notes for this class from the Admin CMS.</p></div>
+    } @else {
+      <div class="notes-grid">
+        @for (n of notes(); track n.id) {
+          <a [routerLink]="['/notes', n.slug]" class="n-card card card-hover">
+            <span class="badge badge-green">{{ n.chapterTitle }}</span>
+            <h3>{{ n.title }}</h3>
+            <p>{{ n.summary }}</p>
+            <small>{{ n.readTimeMinutes }} min read • Open Reader →</small>
+          </a>
+        }
+      </div>
+    }
+  } @else {
+    @if (!videos().length) {
+      <div class="empty-state"><h3>No videos uploaded yet</h3><p>Add sample video lectures for this class from the Admin CMS.</p></div>
+    } @else {
+      <div class="notes-grid">
+        @for (v of videos(); track v.id) {
+          <article class="v-card card card-hover" (click)="playingVideo.set(v)">
+            <div class="v-banner">
+              <span class="badge badge-purple">{{ v.durationMinutes }} min</span>
+              <div class="play-btn">▶</div>
+            </div>
+            <div class="v-info">
+              <h3>{{ v.title }}</h3>
+              <p>{{ v.description }}</p>
+              <small>Faculty: {{ v.instructorName }}</small>
+            </div>
+          </article>
+        }
+      </div>
+    }
+  }
+</section>
+
+<app-video-modal [video]="playingVideo()" (close)="playingVideo.set(null)" />

@@ -1,0 +1,61 @@
+@if (loading()) {
+  <div class="container" style="padding: 40px 20px;">
+    <div class="skeleton" style="height: 420px;"></div>
+  </div>
+} @else {
+  @if (note(); as n) {
+    <section class="reader-top no-print">
+      <div class="container top-inner">
+        <div>
+          <div class="crumb">
+            <a routerLink="/">Home</a> / <a [routerLink]="['/classes', n.classCode]">{{ n.classLabel }}</a> / <span>{{ n.chapterTitle }}</span>
+          </div>
+          <h1>{{ n.title }}</h1>
+          <div class="meta-row">
+            <span class="badge badge-purple">{{ n.classLabel }}</span>
+            <span>{{ n.readTimeMinutes }} min read</span>
+            <span>{{ n.viewCount }} views</span>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button type="button" class="btn btn-outline-purple btn-sm" (click)="toggleBookmark(n)">
+            {{ bookmarked() ? '★ Bookmarked' : '☆ Bookmark' }}
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm" (click)="printNote()">Print / Save PDF</button>
+          <a [routerLink]="['/quiz', n.chapterId]" class="btn btn-primary btn-sm">Practice MCQs →</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="container reader-grid">
+      <article class="note-sheet card">
+        <p class="lead">{{ n.summary }}</p>
+        <app-math-text [content]="n.contentMd" />
+      </article>
+
+      <aside class="side-rail no-print">
+        @if (n.formulaSheetMd) {
+          <div class="formula-box card">
+            <span class="badge badge-amber">Quick Revision</span>
+            <h3>Key Formula Sheet</h3>
+            <app-math-text [content]="n.formulaSheetMd" />
+          </div>
+        }
+
+        <div class="cta-side card">
+          <h4>Ready to test this chapter?</h4>
+          <p>Attempt chapter-wise MCQs with instant explanations and accuracy tracking.</p>
+          <a [routerLink]="['/quiz', n.chapterId]" class="btn btn-primary" style="width: 100%;">Start MCQ Test</a>
+          <a [routerLink]="['/classes', n.classCode]" class="btn btn-ghost" style="width: 100%; margin-top: 8px;">Back to {{ n.classLabel }}</a>
+        </div>
+      </aside>
+    </div>
+  } @else {
+    <div class="container" style="padding: 60px 20px;">
+      <div class="empty-state">
+        <h3>Study note not found</h3>
+        <a routerLink="/notes" class="btn btn-primary">Browse All Notes</a>
+      </div>
+    </div>
+  }
+}

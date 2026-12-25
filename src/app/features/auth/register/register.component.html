@@ -1,0 +1,51 @@
+<section class="auth-wrap">
+  <div class="auth-card card">
+    <span class="badge badge-green">Free Student Account</span>
+    <h1>Join MathSutra</h1>
+    <p class="sub">Start tracking your Class V – XII chapter progress, bookmarks &amp; MCQ scores.</p>
+
+    <form (ngSubmit)="submit()">
+      <div class="form-field">
+        <label for="reg-name">Full Name</label>
+        <input id="reg-name" autocomplete="name" [(ngModel)]="fullName" name="fullName" required placeholder="e.g. Aarav Sen" />
+      </div>
+      <div class="form-field">
+        <label for="reg-email">Email Address</label>
+        <input id="reg-email" type="email" autocomplete="email" [(ngModel)]="email" name="email" required placeholder="aarav@example.com" />
+      </div>
+      <div class="form-field">
+        <label for="reg-class">Target Class</label>
+        <select id="reg-class" [(ngModel)]="targetClassCode" name="targetClassCode">
+          <option value="class-5">Class V</option>
+          <option value="class-6">Class VI</option>
+          <option value="class-7">Class VII</option>
+          <option value="class-8">Class VIII</option>
+          <option value="class-9">Class IX</option>
+          <option value="class-10">Class X</option>
+          <option value="class-11">Class XI</option>
+          <option value="class-12">Class XII</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label for="reg-phone">Phone (optional)</label>
+        <input id="reg-phone" autocomplete="tel" [(ngModel)]="phone" name="phone" placeholder="+91 98765 43210" />
+      </div>
+      <div class="form-field">
+        <label for="reg-password">Password (min 6 chars)</label>
+        <input id="reg-password" type="password" autocomplete="new-password" [(ngModel)]="password" name="password" required minlength="6" placeholder="Create password" />
+      </div>
+
+      @if (errorMsg()) {
+        <p class="error-text" style="margin-bottom: 12px;">{{ errorMsg() }}</p>
+      }
+
+      <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;" [disabled]="loading()">
+        {{ loading() ? 'Creating account...' : 'Create Account' }}
+      </button>
+    </form>
+
+    <p class="switch-link">
+      Already registered? <a routerLink="/login">Sign in here</a>
+    </p>
+  </div>
+</section>

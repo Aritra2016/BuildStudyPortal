@@ -1,0 +1,111 @@
+.page-hero {
+  background: linear-gradient(180deg, #F6F4FF 0%, #FFFFFF 100%);
+  border-bottom: 1px solid #ECEAF7;
+  padding: 40px 0 30px;
+}
+
+.page-hero h1 { font-size: clamp(28px, 3.6vw, 38px); margin: 10px 0 8px; }
+.page-hero p { margin: 0; color: var(--pw-muted); }
+
+.filter-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.filter-bar button {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--pw-border);
+  background: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--pw-slate);
+  cursor: pointer;
+}
+
+.filter-bar button.active {
+  background: var(--pw-purple);
+  border-color: var(--pw-purple);
+  color: #fff;
+}
+
+.vid-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 20px;
+}
+
+.v-card {
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+
+.v-thumb {
+  aspect-ratio: 16 / 9;
+  background: linear-gradient(135deg, #1E1B4B 0%, #5A4BDA 100%);
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.v-thumb .v-cls {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--pw-purple-dark);
+  padding: 3px 9px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.v-thumb .v-dur {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  background: rgba(0, 0, 0, 0.7);
+  color: #fff;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.v-thumb .play-ring {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--pw-purple);
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+}
+
+.v-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.v-body .ch-tag { font-size: 11px; font-weight: 700; color: var(--pw-purple); text-transform: uppercase; }
+.v-body h3 { font-size: 16px; }
+.v-body p { margin: 0; color: var(--pw-muted); font-size: 13px; flex: 1; }
+
+.v-body .v-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 10px;
+  border-top: 1px solid #F1F1F5;
+  font-size: 12.5px;
+}
+
+.v-body .v-foot span { color: var(--pw-purple); font-weight: 700; }

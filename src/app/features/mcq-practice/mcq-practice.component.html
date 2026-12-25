@@ -1,0 +1,146 @@
+<div class="container quiz-wrap">
+  @if (loading()) {
+    <div class="skeleton" style="height: 360px;"></div>
+  } @else if (!questions().length) {
+    <div class="empty-state">
+      <h3>No MCQs available for this chapter yet</h3>
+      <a routerLink="/classes" class="btn btn-primary">Explore Other Classes</a>
+    </div>
+  } @else {
+    @if (result(); as res) {
+      <section class="result-hero card">
+        <div>
+          <span class="badge badge-purple">{{ res.classCode.toUpperCase() }} • Test Complete</span>
+          <h1>{{ res.chapterTitle }}</h1>
+          <p>
+            @if (res.savedToAccount) {
+              Score saved to your student dashboard!
+            } @else {
+              Sign in to save future test scores to your dashboard.
+            }
+          </p>
+        </div>
+        <div class="score-ring" [class.great]="res.scorePercent >= 75" [class.mid]="res.scorePercent >= 40 && res.scorePercent < 75">
+          <strong>{{ res.scorePercent }}%</strong>
+          <span>{{ res.correctCount }}/{{ res.totalQuestions }}</span>
+        </div>
+      </section>
+
+      <div class="result-meta">
+        <div class="mini-kpi card"><span>Time Taken</span><strong>{{ formatTime(res.timeSpentSeconds) }}</strong></div>
+        <div class="mini-kpi card"><span>Correct</span><strong style="color: var(--pw-success)">{{ res.correctCount }}</strong></div>
+        <div class="mini-kpi card"><span>Incorrect / Skipped</span><strong style="color: var(--pw-danger)">{{ res.totalQuestions - res.correctCount }}</strong></div>
+        <div class="result-btns">
+          <button type="button" class="btn btn-primary" (click)="retake()">Retake Quiz</button>
+          <a [routerLink]="['/classes', res.classCode]" class="btn btn-outline-purple">Back to Class</a>
+        </div>
+      </div>
+
+      <h2 class="sol-heading">Step-by-Step Solutions</h2>
+      <div class="review-list">
+        @for (rev of res.reviews; track rev.questionId; let i = $index) {
+          <article class="review-card card" [class.ok]="rev.correct" [class.wrong]="!rev.correct">
+            <div class="rev-head">
+              <strong>Q{{ i + 1 }}</strong>
+              <span class="badge" [class]="rev.correct ? 'badge-green' : 'badge-red'">
+                {{ rev.correct ? 'Correct' : (rev.selectedOption ? 'Incorrect' : 'Skipped') }}
+              </span>
+            </div>
+            <app-math-text [content]="rev.questionText" [inline]="true" />
+            <div class="rev-ans">
+              <span>Your answer: <strong>{{ rev.selectedOption || '—' }}</strong></span>
+              <span>Correct option: <strong style="color: var(--pw-success)">{{ rev.correctOption }}</strong></span>
+            </div>
+            <div class="rev-exp">
+              <strong>Explanation:</strong>
+              <app-math-text [content]="rev.explanation" [inline]="true" />
+            </div>
+          </article>
+        }
+      </div>
+    } @else {
+      <div class="quiz-topbar card">
+        <div>
+          <span class="badge badge-purple">{{ currentQuestion().classCode.toUpperCase() }} • MCQ Practice</span>
+          <h1>{{ currentQuestion().chapterTitle }}</h1>
+        </div>
+        <div class="timer-pill">
+          <span>⏱</span> {{ formatTime(elapsedSeconds()) }}
+        </div>
+      </div>
+
+      <div class="quiz-layout">
+        <div class="q-panel card">
+          <div class="q-meta">
+            <span class="q-num">Question {{ currentIndex() + 1 }} of {{ questions().length }}</span>
+            <div class="q-tags">
+              <span class="badge badge-amber">{{ currentQuestion().difficulty }}</span>
+              <span class="badge badge-purple">{{ currentQuestion().marks }} Mark</span>
+            </div>
+          </div>
+
+          <div class="q-text">
+            <app-math-text [content]="currentQuestion().questionText" [inline]="true" />
+          </div>
+
+          <div class="options-grid">
+            @for (opt of optionList(); track opt.key) {
+              <button
+                type="button"
+                class="option-btn"
+                [class.selected]="answers()[currentQuestion().id] === opt.key"
+                (click)="selectOption(opt.key)"
+              >
+                <span class="opt-key">{{ opt.key }}</span>
+                <span class="opt-val"><app-math-text [content]="opt.label" [inline]="true" /></span>
+              </button>
+            }
+          </div>
+
+          <div class="q-nav">
+            <div class="q-nav-left">
+              <button type="button" class="btn btn-ghost btn-sm" (click)="prev()" [disabled]="currentIndex() === 0">← Previous</button>
+              <button type="button" class="btn btn-outline-purple btn-sm" (click)="toggleReview()">
+                {{ markedForReview().has(currentQuestion().id) ? 'Unmark Review' : 'Mark for Review' }}
+              </button>
+            </div>
+            <div class="q-nav-right">
+              @if (currentIndex() < questions().length - 1) {
+                <button type="button" class="btn btn-primary btn-sm" (click)="next()">Save &amp; Next →</button>
+              } @else {
+                <button type="button" class="btn btn-coral btn-sm" (click)="submit()" [disabled]="submitting()">
+                  {{ submitting() ? 'Evaluating...' : 'Submit Test' }}
+                </button>
+              }
+            </div>
+          </div>
+        </div>
+
+        <aside class="palette card">
+          <h3>Question Palette</h3>
+          <div class="palette-grid">
+            @for (q of questions(); track q.id; let i = $index) {
+              <button
+                type="button"
+                [class.current]="i === currentIndex()"
+                [class.answered]="!!answers()[q.id]"
+                [class.review]="markedForReview().has(q.id)"
+                (click)="currentIndex.set(i)"
+              >
+                {{ i + 1 }}
+              </button>
+            }
+          </div>
+          <div class="legend">
+            <span><i class="lg-ans"></i> Answered ({{ answeredCount() }})</span>
+            <span><i class="lg-rev"></i> Marked Review</span>
+            <span><i class="lg-un"></i> Unanswered</span>
+          </div>
+          <button type="button" class="btn btn-coral" style="width: 100%; margin-top: 16px;" (click)="submit()" [disabled]="submitting()">
+            {{ submitting() ? 'Evaluating...' : 'Finish &amp; See Score' }}
+          </button>
+        </aside>
+      </div>
+    }
+  }
+</div>

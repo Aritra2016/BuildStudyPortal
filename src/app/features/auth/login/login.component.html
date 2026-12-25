@@ -1,0 +1,30 @@
+<section class="auth-wrap">
+  <div class="auth-card card">
+    <span class="badge badge-purple">Welcome Back</span>
+    <h1>Sign in to MathSutra</h1>
+    <p class="sub">Access your saved notes, MCQ quiz history, and accuracy dashboard.</p>
+
+    <form (ngSubmit)="submit()">
+      <div class="form-field">
+        <label for="login-email">Email Address</label>
+        <input id="login-email" type="email" autocomplete="email" [(ngModel)]="email" name="email" required placeholder="student@example.com" />
+      </div>
+      <div class="form-field">
+        <label for="login-password">Password</label>
+        <input id="login-password" type="password" autocomplete="current-password" [(ngModel)]="password" name="password" required placeholder="Enter password" />
+      </div>
+
+      @if (errorMsg()) {
+        <p class="error-text" style="margin-bottom: 12px;">{{ errorMsg() }}</p>
+      }
+
+      <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;" [disabled]="loading()">
+        {{ loading() ? 'Signing in...' : 'Sign In' }}
+      </button>
+    </form>
+
+    <p class="switch-link">
+      New to MathSutra? <a routerLink="/register">Create a free student account</a>
+    </p>
+  </div>
+</section>

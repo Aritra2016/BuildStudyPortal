@@ -1,0 +1,8 @@
+<div class="toast-stack no-print" aria-live="polite">
+  @for (toast of toastService.toasts(); track toast.id) {
+    <div class="toast-item" [class]="'toast-' + toast.type">
+      <span>{{ toast.text }}</span>
+      <button type="button" (click)="toastService.dismiss(toast.id)" aria-label="Dismiss">×</button>
+    </div>
+  }
+</div>

@@ -1,0 +1,92 @@
+<header class="site-header no-print">
+  <div class="container nav-inner">
+    <a routerLink="/" class="brand" aria-label="MathSutra Home">
+      <span class="brand-mark">MS</span>
+    </a>
+
+    <div class="dropdown-wrap">
+      <button
+        type="button"
+        class="all-classes-btn"
+        (click)="toggleDropdown($event)"
+        [class.active]="dropdownOpen()"
+      >
+        All Classes
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+          <polyline points="6 9 12 15 18 9"/>
+        </svg>
+      </button>
+
+      @if (dropdownOpen()) {
+        <div class="mega-menu card" (click)="$event.stopPropagation()">
+          <div class="mega-col">
+            <div class="mega-heading">Foundation (V – VIII)</div>
+            @for (cls of classesByGroup('Foundation'); track cls.code) {
+              <a [routerLink]="['/classes', cls.code]" (click)="dropdownOpen.set(false)" class="mega-item">
+                <span class="mega-pill" [style.background]="cls.accentColor">{{ cls.romanLabel.replace('Class ', '') }}</span>
+                <div>
+                  <strong>{{ cls.label }} Math</strong>
+                  <small>{{ cls.chapterCount }} chapters • {{ cls.noteCount }} notes</small>
+                </div>
+              </a>
+            }
+          </div>
+          <div class="mega-col">
+            <div class="mega-heading">Board Prep (IX – X)</div>
+            @for (cls of classesByGroup('Board'); track cls.code) {
+              <a [routerLink]="['/classes', cls.code]" (click)="dropdownOpen.set(false)" class="mega-item">
+                <span class="mega-pill" [style.background]="cls.accentColor">{{ cls.romanLabel.replace('Class ', '') }}</span>
+                <div>
+                  <strong>{{ cls.label }} Math</strong>
+                  <small>{{ cls.chapterCount }} chapters • {{ cls.mcqCount }} MCQs</small>
+                </div>
+              </a>
+            }
+            <div class="mega-heading" style="margin-top: 12px;">Senior Secondary (XI – XII)</div>
+            @for (cls of classesByGroup('Senior'); track cls.code) {
+              <a [routerLink]="['/classes', cls.code]" (click)="dropdownOpen.set(false)" class="mega-item">
+                <span class="mega-pill" [style.background]="cls.accentColor">{{ cls.romanLabel.replace('Class ', '') }}</span>
+                <div>
+                  <strong>{{ cls.label }} Math</strong>
+                  <small>{{ cls.chapterCount }} chapters • {{ cls.mcqCount }} MCQs</small>
+                </div>
+              </a>
+            }
+          </div>
+        </div>
+      }
+    </div>
+
+    <nav class="nav-links" [class.mobile-open]="mobileMenuOpen()">
+      <a routerLink="/notes" routerLinkActive="is-active" (click)="closeAll()">Study Notes</a>
+      <a routerLink="/classes/class-10" routerLinkActive="is-active" (click)="closeAll()">MCQ Tests</a>
+      <a routerLink="/videos" routerLinkActive="is-active" (click)="closeAll()">Sample Videos</a>
+      <a routerLink="/classes/class-5" (click)="closeAll()">Class V – VIII</a>
+      <a routerLink="/classes/class-12" class="nav-highlight" (click)="closeAll()">Class XI – XII</a>
+      <a routerLink="/classes" routerLinkActive="is-active" (click)="closeAll()">All Chapters</a>
+    </nav>
+
+    <div class="nav-actions">
+      @if (auth.isLoggedIn()) {
+        @if (auth.isAdmin()) {
+          <a routerLink="/admin" class="btn btn-outline-purple btn-sm">Admin CMS</a>
+        }
+        <a routerLink="/dashboard" class="user-chip">
+          <span class="avatar">{{ initial() }}</span>
+          <span class="uname">{{ firstName() }}</span>
+        </a>
+        <button type="button" class="btn btn-ghost btn-sm" (click)="logout()">Logout</button>
+      } @else {
+        <a routerLink="/login" class="btn btn-dark">Login/Register</a>
+      }
+
+      <button type="button" class="mobile-toggle" (click)="mobileMenuOpen.set(!mobileMenuOpen())" aria-label="Toggle Menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>

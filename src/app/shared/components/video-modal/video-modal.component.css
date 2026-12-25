@@ -1,0 +1,80 @@
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  background: rgba(20, 22, 30, 0.72);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 860px;
+  background: #FFFFFF;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+}
+
+.modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--pw-border);
+}
+
+.modal-head h3 {
+  font-size: 18px;
+  margin-top: 6px;
+}
+
+.close-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid var(--pw-border);
+  background: #F8FAFC;
+  font-size: 20px;
+  cursor: pointer;
+  color: var(--pw-ink);
+}
+
+.close-btn:hover {
+  background: var(--pw-purple-soft);
+  color: var(--pw-purple);
+}
+
+.player-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #0F172A;
+}
+
+.player-wrap iframe,
+.player-wrap video {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.modal-foot {
+  padding: 16px 22px;
+}
+
+.modal-foot .instructor {
+  margin: 0 0 4px;
+  font-size: 13px;
+  color: var(--pw-slate);
+}
+
+.modal-foot .desc {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--pw-muted);
+}

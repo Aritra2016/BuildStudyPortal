@@ -17,7 +17,7 @@ import { VideoModalComponent } from '../../shared/components/video-modal/video-m
   standalone: true,
   imports: [CommonModule, RouterLink, FormsModule, VideoModalComponent],
   templateUrl: './home.component.html',
-  styleUrls: ['./home.component.scss']
+  styleUrl: './home.component.css'
 })
 export class HomeComponent implements OnInit, OnDestroy {
   readonly banners = signal<HeroBanner[]>([]);

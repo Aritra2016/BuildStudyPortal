@@ -1,0 +1,32 @@
+@if (video) {
+  <div class="modal-backdrop" (click)="close.emit()">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+      <div class="modal-head">
+        <div>
+          <span class="badge badge-purple">{{ video.classLabel }} • Sample Lecture</span>
+          <h3>{{ video.title }}</h3>
+        </div>
+        <button type="button" class="close-btn" (click)="close.emit()" aria-label="Close">×</button>
+      </div>
+      <div class="player-wrap">
+        @if (isMp4) {
+          <video controls autoplay [src]="video.videoUrl"></video>
+        } @else {
+          <iframe
+            [src]="safeEmbedUrl"
+            title="Sample video player"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        }
+      </div>
+      <div class="modal-foot">
+        <div>
+          <p class="instructor">Faculty: <strong>{{ video.instructorName }}</strong> • {{ video.durationMinutes }} mins</p>
+          <p class="desc">{{ video.description }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+}

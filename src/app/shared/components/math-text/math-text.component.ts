@@ -1,11 +1,12 @@
-import { Component, Input, OnChanges, SecurityContext } from '@angular/core';
+import { Component, Input, OnChanges } from '@angular/core';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import katex from 'katex';
 
 @Component({
   selector: 'app-math-text',
   standalone: true,
-  template: `<div [class]="inline ? 'math-inline-wrap' : 'math-prose'" [innerHTML]="renderedHtml"></div>`
+  templateUrl: './math-text.component.html',
+  styleUrl: './math-text.component.css'
 })
 export class MathTextComponent implements OnChanges {
   @Input() content = '';
@@ -45,7 +46,6 @@ export class MathTextComponent implements OnChanges {
 
   private renderInline(input: string): string {
     const mathTokens: string[] = [];
-    // Stash display math $$...$$ and inline math $...$ before escaping HTML
     let safe = input.replace(/\$\$([\s\S]+?)\$\$/g, (_, expr) => {
       const idx = mathTokens.push(this.renderLatex(expr, true)) - 1;
       return `@@MATH_${idx}@@`;
@@ -56,9 +56,7 @@ export class MathTextComponent implements OnChanges {
     });
 
     safe = this.escapeHtml(safe);
-    // Bold **text**
     safe = safe.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-    // Inline code `code`
     safe = safe.replace(/`([^`]+)`/g, '<code>$1</code>');
 
     return safe.replace(/@@MATH_(\d+)@@/g, (_, idx) => mathTokens[Number(idx)] ?? '');

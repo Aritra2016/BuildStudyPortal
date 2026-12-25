@@ -1,0 +1,41 @@
+<section class="page-hero">
+  <div class="container">
+    <span class="badge badge-green">Free PDF &amp; LaTeX Notes</span>
+    <h1>Study Notes Library (Class V – XII)</h1>
+    <p>Filter revision notes and formula sheets by class. Open any note for distraction-free reading and printing.</p>
+  </div>
+</section>
+
+<section class="container" style="padding: 32px 20px;">
+  <div class="filter-bar">
+    <button type="button" [class.active]="selectedClass() === ''" (click)="selectClass('')">All Classes</button>
+    @for (cls of classes(); track cls.code) {
+      <button type="button" [class.active]="selectedClass() === cls.code" (click)="selectClass(cls.code)">
+        {{ cls.romanLabel }}
+      </button>
+    }
+  </div>
+
+  @if (loading()) {
+    <div class="skeleton" style="height: 200px;"></div>
+  } @else if (!notes().length) {
+    <div class="empty-state"><h3>No notes found</h3><p>Try selecting another class.</p></div>
+  } @else {
+    <div class="notes-grid">
+      @for (note of notes(); track note.id) {
+        <a [routerLink]="['/notes', note.slug]" class="note-card card card-hover">
+          <div class="nc-top">
+            <span class="badge badge-purple">{{ note.classLabel }}</span>
+            <small>{{ note.readTimeMinutes }} min read</small>
+          </div>
+          <h3>{{ note.title }}</h3>
+          <p>{{ note.summary }}</p>
+          <div class="nc-foot">
+            <span>{{ note.chapterTitle }}</span>
+            <strong>Open Note →</strong>
+          </div>
+        </a>
+      }
+    </div>
+  }
+</section>
